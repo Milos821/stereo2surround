@@ -98,8 +98,12 @@ button:disabled {
 }
 .popup footer {
 	display: flex;
-	justify-content: space-between;
 	align-items: center;
+	gap: 14px;
+	white-space: nowrap;
+}
+.popup footer button {
+	margin-left: auto;
 }
 .switch {
 	appearance: none;
