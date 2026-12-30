@@ -81,6 +81,15 @@ def audible(audio, device, seconds=2):
     return [bool(np.sqrt((x[:, i] ** 2).mean()) > 1e-4) for i in range(n)]
 
 
+def launch(p, autoplay):
+    return p.chromium.launch_persistent_context(
+        "",
+        headless=False,
+        channel="chromium",
+        args=[f"--autoplay-policy={autoplay}", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"],
+    )
+
+
 def main():
     front = [True, True, False, False, False, False]
     centre = [False, False, True, False, False, False]
@@ -115,16 +124,7 @@ def main():
         Quiet.other = f"http://127.0.0.1:{other.server_port}"
         for s in (server, other):
             threading.Thread(target=s.serve_forever, daemon=True).start()
-        context = p.chromium.launch_persistent_context(
-            "",
-            headless=False,
-            channel="chromium",
-            args=[
-                "--autoplay-policy=no-user-gesture-required",
-                f"--disable-extensions-except={EXT}",
-                f"--load-extension={EXT}",
-            ],
-        )
+        context = launch(p, "no-user-gesture-required")
         options = context.new_page()
         options.goto(f"chrome-extension://{EXT_ID}/popup.html")
         page = context.new_page()
@@ -156,6 +156,29 @@ def main():
                 "".join("#" if on else "." for on in got),
             )
             time.sleep(0.5)
+        context.close()
+        # Chrome as installed: audio may start only after a gesture. A muted video plays on its own, the click unmutes.
+        context = launch(p, "document-user-activation-required")
+        page = context.new_page()
+        warnings = []
+        page.on("console", lambda m: warnings.append(m.text) if "AudioContext" in m.text else None)
+        (folder / "click.html").write_text(
+            '<video src="stereo.wav" autoplay loop muted></video>'
+            '<button onclick="document.querySelector(\'video\').muted = false">unmute</button>'
+        )
+        page.goto(f"http://127.0.0.1:{server.server_port}/click.html")
+        time.sleep(2)
+        page.click("button")
+        time.sleep(2)
+        got = audible(audio, device)
+        ok = got == [True] * 6 and not warnings
+        failed += not ok
+        print(
+            "PASS" if ok else "FAIL",
+            "first click, no warning".ljust(24),
+            "".join("#" if on else "." for on in got),
+            f"warnings={len(warnings)}",
+        )
         context.close()
         server.shutdown()
         other.shutdown()

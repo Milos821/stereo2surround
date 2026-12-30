@@ -54,6 +54,8 @@ function tainted(el) {
 async function attach(el) {
 	if (!(el instanceof HTMLMediaElement) || done.has(el) || !el.currentSrc)
 		return;
+	// A muted preview before any gesture has nothing to upmix, and Chrome would refuse to start the audio.
+	if (el.muted && !navigator.userActivation.hasBeenActive) return;
 	await loaded;
 	// Web Audio outputs silence for cross-origin and DRM media: never touch those elements.
 	if (
@@ -77,12 +79,11 @@ async function attach(el) {
 }
 
 document.addEventListener("playing", (e) => attach(e.target), true);
-// Chrome only starts audio processing after a user gesture: catch up on the first click.
-document.addEventListener(
-	"pointerdown",
-	() => {
-		for (const el of document.querySelectorAll("video,audio"))
-			if (!el.paused) attach(el);
-	},
-	true,
-);
+// Chrome starts audio only after a user gesture, and counts a mouse gesture from mousedown on:
+// pointerdown would be too early and logs a warning.
+function catchUp() {
+	for (const el of document.querySelectorAll("video,audio"))
+		if (!el.paused) attach(el);
+}
+document.addEventListener("click", catchUp, true);
+document.addEventListener("keydown", catchUp, true);
