@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Stereo 2 Surround speaker test</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="test">
+    <h1 data-i18n="testTitle"></h1>
+    <p data-i18n="testHelp"></p>
+    <div class="room">
+      <button type="button" data-channel="0" data-i18n="fl"></button>
+      <button type="button" data-channel="2" data-i18n="c"></button>
+      <button type="button" data-channel="1" data-i18n="fr"></button>
+      <div class="seat" aria-hidden="true"></div>
+      <button type="button" data-channel="4" data-i18n="sl"></button>
+      <button type="button" data-channel="3" data-i18n="lfe"></button>
+      <button type="button" data-channel="5" data-i18n="sr"></button>
+    </div>
+    <button type="button" id="all" data-i18n="playAll"></button>
+    <p id="status" role="status"></p>
+    <script src="test.js"></script>
+  </body>
+</html>

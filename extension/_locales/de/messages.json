@@ -1,0 +1,77 @@
+{
+  "name": {
+    "message": "Stereo 2 Surround – 5.1 Upmix"
+  },
+  "description": {
+    "message": "Nur die vorderen Boxen zu hören? Stereo auf 5.1 Surround für YouTube, Videos und Musik. Kostenlos, ohne Treiber."
+  },
+  "enabled": {
+    "message": "Upmix an"
+  },
+  "center": {
+    "message": "Center (Stimmen)"
+  },
+  "surround": {
+    "message": "Surround (hinten)"
+  },
+  "sub": {
+    "message": "Subwoofer"
+  },
+  "onSite": {
+    "message": "Aktiv auf $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "ready": {
+    "message": "Ausgabe hat $value$ Kanäle: bereit. Nach Gerätewechsel Tab neu laden.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "needSurround": {
+    "message": "Ausgabe hat nur $value$ Kanäle. Stell deine Boxen in den System-Toneinstellungen auf 5.1.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "test": {
+    "message": "Boxentest"
+  },
+  "reset": {
+    "message": "Pegel zurücksetzen"
+  },
+  "testTitle": {
+    "message": "Boxentest"
+  },
+  "testHelp": {
+    "message": "Klick auf eine Box. Der Ton muss von dort kommen. Kommt er woanders her, sind zwei Kabel vertauscht."
+  },
+  "fl": {
+    "message": "Vorne links"
+  },
+  "c": {
+    "message": "Mitte"
+  },
+  "fr": {
+    "message": "Vorne rechts"
+  },
+  "sl": {
+    "message": "Hinten links"
+  },
+  "sr": {
+    "message": "Hinten rechts"
+  },
+  "lfe": {
+    "message": "Subwoofer"
+  },
+  "playAll": {
+    "message": "Alle nacheinander"
+  }
+}

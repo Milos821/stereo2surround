@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup">
+    <header>
+      <img src="icons/48.png" alt="" width="28" height="28" />
+      <h1>Stereo 2 Surround</h1>
+      <input type="checkbox" class="switch" id="enabled" data-i18n-label="enabled" />
+    </header>
+    <p id="status" role="status"></p>
+    <label class="row"><span data-i18n="center"></span><output></output><input type="range" id="center" min="0" max="1" step="0.05" /></label>
+    <label class="row"><span data-i18n="surround"></span><output></output><input type="range" id="surround" min="0" max="1" step="0.05" /></label>
+    <label class="row"><span data-i18n="sub"></span><output></output><input type="range" id="sub" min="0" max="1" step="0.05" /></label>
+    <label class="check"><input type="checkbox" id="site" /><span id="siteLabel"></span></label>
+    <footer>
+      <a href="test.html" target="_blank" data-i18n="test"></a>
+      <button type="button" id="reset" data-i18n="reset"></button>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

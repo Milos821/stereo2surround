@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+.playwright-cli/
+archive/
+.ruff_cache/

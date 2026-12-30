@@ -1,0 +1,77 @@
+{
+  "name": {
+    "message": "Stereo 2 Surround – 5.1 Upmix"
+  },
+  "description": {
+    "message": "Only front speakers playing? Stereo to 5.1 surround upmix for YouTube, web video and music. Free, no driver."
+  },
+  "enabled": {
+    "message": "Upmix on"
+  },
+  "center": {
+    "message": "Center (voices)"
+  },
+  "surround": {
+    "message": "Surround (rear)"
+  },
+  "sub": {
+    "message": "Subwoofer"
+  },
+  "onSite": {
+    "message": "Active on $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "ready": {
+    "message": "Output has $value$ channels: ready. Reload the tab after switching devices.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "needSurround": {
+    "message": "Output has only $value$ channels. Set your speakers to 5.1 in your system sound settings.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "test": {
+    "message": "Speaker test"
+  },
+  "reset": {
+    "message": "Reset levels"
+  },
+  "testTitle": {
+    "message": "Speaker test"
+  },
+  "testHelp": {
+    "message": "Click a speaker. The sound must come from that position. If it comes from somewhere else, two cables are swapped."
+  },
+  "fl": {
+    "message": "Front left"
+  },
+  "c": {
+    "message": "Center"
+  },
+  "fr": {
+    "message": "Front right"
+  },
+  "sl": {
+    "message": "Rear left"
+  },
+  "sr": {
+    "message": "Rear right"
+  },
+  "lfe": {
+    "message": "Subwoofer"
+  },
+  "playAll": {
+    "message": "Play all in turn"
+  }
+}
