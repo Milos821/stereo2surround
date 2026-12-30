@@ -90,7 +90,7 @@ No build step and no runtime dependencies.
 
 ## Support
 
-Free and staying free. If it woke up your rear speakers, a star helps others find it.
+Free and staying free. If it woke up your rear speakers, a star helps others find it, and you can [buy me a coffee](https://buymeacoffee.com/milos821).
 
 ## License
 
