@@ -84,10 +84,9 @@ sync storage. Details: [PRIVACY.md](PRIVACY.md).
 node --test tests/*.test.mjs                 # processor logic
 uv run --with playwright --with pyaudiowpatch --with numpy python tests/measure.py   # Windows, 5.1 output: measures all six channels
 python scripts/package.py                    # dist/stereo2surround-<version>.zip
-uv run --with playwright python scripts/assets.py    # icons, store images, demo GIF
 ```
 
-No build step and no runtime dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md).
+No build step and no runtime dependencies.
 
 ## Support
 

@@ -1,7 +1,0 @@
-name: Idea
-description: A feature you miss
-labels: [enhancement]
-body:
-  - type: textarea
-    attributes: { label: What would you like and why }
-    validations: { required: true }
